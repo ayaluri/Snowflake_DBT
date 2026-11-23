@@ -1,0 +1,12 @@
+create database demo;
+create schema demo.demo_schema;
+create or replace stage demo_stage
+URL = 's3://snowflake-workshop-lab/weather-nyc' File_Format = (Type = JSON);
+
+list @demo.demo_schema.demo_stage;
+
+create or replace table demo.demo_schema.weather (data variant);
+
+copy into demo.demo_schema.weather from @demo.demo_schema.demo_stage;
+
+select * from demo.demo_schema.weather;
